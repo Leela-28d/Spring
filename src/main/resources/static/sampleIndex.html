@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<style>
+    /**{
+        font-family:cursive;
+        margin:center;
+    }*/
+
+    *{
+            margin:5px;
+            padding:10px;
+            font-family:cursive;
+            box-shadow: border-box;
+            /*background-color: #ecf0f3;*/
+        }
+
+
+
+    h1,h2{
+        color:darkgreen;
+        text-align:center;
+    }
+    form{
+        text-align:center;
+    }
+    input{
+        /*text-align:center;*/
+        border-radius:25px;
+        height:20px;
+
+        text-align:center;
+        background:lavender;
+    }
+    button{
+        border-radius:25px;
+        padding:10px;
+        width:185px;
+        background:yellowgreen;
+
+    }
+    /*.container{
+        margin:auto;
+        align-items:center;
+
+
+    }*/
+    .container{
+            display: flex;
+            height:100vh;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+    .calculator{
+        background-color:#ecf0f3;
+        display:grid;
+        grid-template-columns:200px 200px  200px;
+        gap:15px;
+        space-between:evenly;
+        justify-content:center;
+        background-color:
+
+
+    }
+    #num1{
+        grid-column:1/4;
+    }
+    #num2{
+        grid-column:1/4;
+    }
+    #res{
+        grid-column:2/4;
+    }
+</style>
+<body>
+<header>
+    <h1>Basic Calculator</h1>
+</header>
+<!--<h1>Addition of two numbers</h1>-->
+<!--<form>-->
+<!--    <label>First Number: </label>-->
+<!--    <input id="num1" type="number" placeholder="Enter 1st No."/>-->
+<!--    <br>-->
+<!--    <br>-->
+
+<!--    <label>Second Number: </label>-->
+<!--    <input id="num2" type="number" placeholder="Enter 2nd No."/>-->
+<!--    <br>-->
+<!--    <br>-->
+
+<!--</form>-->
+<!--<center><button id="btn1" onclick="addition()">Add</button></center>-->
+<!--<h2 id="res"></h2>-->
+<!--<hr>-->
+
+<!--<h1>Logarithm Results</h1>-->
+
+<!--<form>-->
+<!--    <label>Number: </label>-->
+<!--    <input id="lognum" type="number" placeholder="Enter a number"/>-->
+<!--    <br>-->
+<!--    <br>-->
+<!--</form>-->
+<!--<center>-->
+<!--    <button id="btn2" onclick="log2()">Log2</button>-->
+<!--    <button id="btn3" onclick="log10()">Log10</button>-->
+
+<!--</center>-->
+
+<!--<h2 id="res-log"></h2>-->
+<!--<hr>-->
+
+<!--<h1>Trigonometric Methods</h1>-->
+<!--<form>-->
+<!--    <label>Input Value: </label>-->
+<!--    <input id="trig-val" type="number" placeholder="Enter your input"/>-->
+<!--    <br>-->
+<!--    <br>-->
+<!--</form>-->
+<!--<center>-->
+<!--    <button id="sin-btn" onclick="sin()">sin</button>-->
+<!--    <button id="cos-btn" onclick="cos()">cos</button>-->
+<!--    <button id="tan-btn" onclick="tan()">tan</button>-->
+<!--</center>-->
+<!--<h2 id="res-trig"></h2>-->
+
+
+<div id="container">
+    <div class="calculator">
+        <input id="num1" type="number" placeholder="Enter 1st No."/>
+        <input id="num2" type="number" placeholder="Enter 2nd No."/>
+        <button id="btn1" onclick="addition()">Add</button>
+        <button id="btn2" onclick="log2()">Log2</button>
+        <button id="btn3" onclick="log10()">Log10</button>
+        <button id="sin-btn" onclick="sin()">sin</button>
+        <button id="cos-btn" onclick="cos()">cos</button>
+        <button id="tan-btn" onclick="tan()">tan</button>
+
+        <button onclick="spiralPrint()">Print Spiral</button>
+        <p id="res"></p>
+
+    </div>
+</div>
+
+</body>
+<script>
+    async function addition(){
+         const a=document.getElementById("num1").value;
+         const b=document.getElementById("num2").value;
+         //let sum=Number(a)+Number(b);
+         //document.getElementById("res").textContent="The Addition Result is "+sum;
+
+         const response=await fetch(`http://localhost:8080/calc/add/${a}/${b}`);
+         const t=await response.text();
+         document.getElementById("res").innerText=t;
+     }
+     async function log2(){
+         let a=document.getElementById("num1").value;
+         let response=await fetch(`http://localhost:8080/calc/log2/${a}`);
+         const t=await response.text();
+         document.getElementById("res").innerText=t;
+     }
+
+     async function log10(){
+         let b=document.getElementById("num1").value;   
+         let response=await fetch(`http://localhost:8080/calc/log10/${b}`);
+         let t=await response.text();
+         document.getElementById("res").innerText=t;
+     }
+
+     async function sin(){
+         let a=document.getElementById("num1").value;
+         let response=await fetch(`http://localhost:8080/calc/sin/${a}`);
+         let t=await response.text();
+         document.getElementById("res").innerText=t;
+     }
+
+     async function cos(){
+         let a=document.getElementById("num1").value;
+         let response=await fetch(`http://localhost:8080/calc/cos/${a}`);
+         let t=await response.text();
+         document.getElementById("res").innerText=t;
+     }
+
+     async function tan(){
+         let a=document.getElementById("num1").value;
+         let response=await fetch(`http://localhost:8080/calc/tan/${a}`);
+         let t=await response.text();
+         document.getElementById("res").innerText=t;
+     }
+
+    async function spiralPrint(){
+        let response=await fetch(`http://localhost:8080/cal/spiral`);
+        let t=await response.text();
+        document.getElementById("res").textContent=t;
+    }
+</script>
+</html>
